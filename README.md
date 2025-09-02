@@ -1,12 +1,71 @@
-# React + Vite
+# Regulatory Document Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple React application to explore regulatory documents, with bookmarking and filtering functionality. This project fetches data from the SEC EDGAR public API and allows users to browse, filter, and save important filings.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Display a list of regulatory documents with:
+  - **Title**
+  - **Date**
+  - **Agency**
+  - **Document type**
+- Detail view for a selected document
+- Simple bookmarking system (saved in localStorage)
+- Filtering by **form type** and **filing date**
+- Responsive design for mobile and desktop
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Installation and Running the App
+
+1. Clone the repository:
+
+```bash
+git clone <your-repo-url>
+
+Install dependencies:
+-cd <project-folder>
+-npm install
+
+Start the development server:
+-npm run dev
+
+Open your browser and go to:
+-http://localhost:5173
+
+
+
+Architecture and Thought Process
+
+Frontend Framework: React 
+State Management: useState and useEffect hooks for component state
+
+Component Structure:
+Home.jsx → main page with document list, detail view, and bookmarks
+DocumentList.jsx → displays list of documents
+DocumentDetail.jsx → shows details of selected document
+FilterBar.jsx → simple filtering inputs
+BookmarkList.jsx → displays saved documents with remove option
+CSS: Custom CSS (App.css) for styling without any frameworks
+
+
+Regulatory Data Handling
+
+-Data fetched from the SEC EDGAR API for a specific company (Apple Inc. as an example)
+-SEC API endpoint format:
+
+https://data.sec.gov/submissions/CIK0000320193.json
+
+
+The JSON response contains recent filings:
+-accessionNumber → unique ID for filing
+-filingDate → date of submission
+-form → form type (10-K, 8-K, etc.)
+-primaryDocDescription → used as document title
+
+Agency is hardcoded as "SEC" since the API only contains SEC data
+
+Bookmarks are stored locally in the browser using localStorage for simplicity
+
